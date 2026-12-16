@@ -2,7 +2,7 @@
 
 Manage your whole Contabo account with Terraform or OpenTofu: servers, firewalls, DNS, reverse DNS, virtual IPs, object storage, users and roles. This provider starts from the [official Contabo provider](https://github.com/contabo/terraform-provider-contabo) and adds what the official provider is missing.
 
-- **More of the Contabo API.** This provider has 8 resources and 12 data sources that the official provider does not have. With these resources and data sources, Terraform can run DNS for your domains, move a floating IP between servers, set up users with limited API access, and read your S3 keys.
+- **More of the Contabo API.** This provider has 9 resources and 13 data sources that the official provider does not have. With these resources and data sources, Terraform can run DNS for your domains, move a floating IP between servers, put a load balancer in front of servers, set up users with limited API access, and read your S3 keys.
 - **Bugs fixed that can cost you servers or data.** The official provider cannot read a firewall that protects a server, loses your cloud-init data when it reinstalls a server, and can crash during an apply. This provider fixes these bugs and many more.
 - **Safe with paid products.** A Contabo server costs money as soon as Terraform orders it. This provider saves a server in the Terraform state right after the order, so a failed apply does not lead to a second order. The provider can keep a server that you only want to stop managing, and the provider stops a plan early when the API cannot make a change.
 - **Tested against the real API.** The new and the fixed resources have unit tests that run Terraform against a fake Contabo API. The provider was also tested against a real Contabo account, including a move of existing state from the official provider without a single planned change.
@@ -25,6 +25,7 @@ This provider is an unofficial distribution. The provider is not made by Contabo
 | `contabo_role` | Create a role that allows only certain API calls, optionally only on resources with certain tags. |
 | `contabo_user` | Create a user with such a role, for example a user that can only change DNS records. |
 | `contabo_object_storage_object` | Upload a small file, such as a JSON document, into a bucket. The provider uses the S3 keys of its API user, so you need no S3 provider. |
+| `contabo_load_balancer` | Send the traffic of 1 port to up to 10 servers through a load balancer with its own IPv4 address. **This resource is not stable**, because the load balancer is part of Contabo Labs. Contabo can change the load balancer at any time and gives no SLA. |
 
 ### Data sources
 
@@ -40,6 +41,7 @@ This provider is an unofficial distribution. The provider is not made by Contabo
 | `contabo_instance_vnc` | Read the VNC address and port of a server. |
 | `contabo_role`, `contabo_api_permissions` and `contabo_users` | Read roles, the API permissions that a role can grant, and the users of your account. |
 | `contabo_kubernetes_oidc_documents` | Compute the discovery document and the key set of a Kubernetes service account issuer, so that you can publish them in a public bucket for workload identity. |
+| `contabo_load_balancer` | Find a load balancer by its name, for example before you import the load balancer. This data source is not stable, as the resource. |
 
 ### New settings on existing resources
 

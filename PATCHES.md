@@ -45,6 +45,7 @@ The pull requests #60 to #64 in the official repository come from the contrib fo
 | 28 | The patch fixes the `contabo_object_storage_bucket` resource. An update that did not change `public_sharing` turned public sharing off, and a new `name` or `object_storage_id` started an update that could not succeed. A new `name` or `object_storage_id` now replaces the bucket. | `patch/bucket-update-keeps-sharing` | None yet. | carried | v0.3.1 |
 | 29 | The patch fixes the `contabo_private_network` data source. The data source failed with "expected type 'string', got unconvertible type 'int64'" for every network with members, because the schema declared `instances.instance_id` as a string. The attribute is now a number, as in the resource. | `fix/private-network-data-source-instance-id` | None yet. | carried | v0.3.3 |
 | 30 | The patch adds the `contabo_instance_restart` resource. The resource restarts an instance through the API whenever its triggers change, also when the operating system of the instance no longer responds. | `feature/instance-restart` | None yet. | carried | v0.3.4 |
+| 31 | The patch adds the `contabo_load_balancer` resource and the `contabo_load_balancer` data source for the load balancer of Contabo Labs. The feature is not stable, because Contabo can still change the Labs API. | `feature/load-balancer` | None yet. The official provider is generated from the public API specification, which does not describe the load balancer yet. | carried | v0.4.0 |
 
 ## How to update the distribution from the official provider
 
