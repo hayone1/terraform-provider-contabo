@@ -2,7 +2,7 @@
 
 This file lists every release of the `hayone1/contabo` distribution. The version numbers of the distribution do not follow the version numbers of the official provider. Each release names the version of the official provider that the release is based on.
 
-## v0.4.0 (not released yet)
+## v0.4.0 (2026-12-16)
 
 This release is based on version `v0.1.44` of the official provider. This release adds the load balancer of Contabo Labs.
 
