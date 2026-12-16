@@ -44,6 +44,8 @@ type fakeAPI struct {
 	vnc            map[int64]map[string]interface{}
 	products       []map[string]interface{}
 	tagAssignments map[int64][]map[string]interface{}
+	loadBalancers  map[string]map[string]interface{}
+	lbRequests     []map[string]interface{}
 	calls          []string
 }
 
@@ -68,6 +70,7 @@ func newFakeAPI(t *testing.T) *fakeAPI {
 		users:          map[string]map[string]interface{}{},
 		vnc:            map[int64]map[string]interface{}{},
 		tagAssignments: map[int64][]map[string]interface{}{},
+		loadBalancers:  map[string]map[string]interface{}{},
 		imageStats: map[string]interface{}{
 			"tenantId": "INT", "customerId": "12345", "currentImagesCount": 1,
 			"totalSizeMb": 25600, "usedSizeMb": 1024, "freeSizeMb": 24576,
@@ -481,6 +484,7 @@ func (f *fakeAPI) routes() {
 	f.firewallRoutes()
 	f.vipRoutes()
 	f.userRoutes()
+	f.loadBalancerRoutes()
 
 	m.HandleFunc("GET /v1/tags/{tagId}/assignments", func(w http.ResponseWriter, r *http.Request) {
 		f.mu.Lock()

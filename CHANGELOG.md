@@ -2,6 +2,25 @@
 
 This file lists every release of the `hayone1/contabo` distribution. The version numbers of the distribution do not follow the version numbers of the official provider. Each release names the version of the official provider that the release is based on.
 
+## v0.4.0 (not released yet)
+
+This release is based on version `v0.1.44` of the official provider. This release adds the load balancer of Contabo Labs.
+
+### New resources
+
+- `contabo_load_balancer` manages a load balancer. **This feature is not stable.** The load balancer is part of Contabo Labs: Contabo can change the load balancer or its API at any time, and Contabo gives no SLA. The public API specification of Contabo does not describe the load balancer yet, so the provider calls the API that the Customer Control Panel uses. The resource supports the protocols `HTTP`, `HTTPS`, `TCP` and `TLS`, hostnames, the redirect from HTTP to HTTPS, the algorithms `round_robin` and `least_conn`, and up to 10 servers. Every update sends the revision that Terraform read, so that the provider does not overwrite a change that someone else made in the meantime. You can import an existing load balancer by its id.
+
+### New data sources
+
+- `contabo_load_balancer` reads a load balancer by its id or by its name. This data source is also not stable.
+
+### Things to know
+
+- You must set `accept_labs_conditions = true` to create a load balancer. With this value, you accept the no-SLA notice of Contabo Labs and the general terms of Contabo. The Customer Control Panel asks for the same acceptance.
+- During the Labs phase, Contabo allows only 1 load balancer in each location, and the only location is `EU`.
+- Contabo has no API call that deletes a load balancer at once. Destroying the resource cancels the load balancer, and Contabo keeps a cancelled load balancer for about 1 more month. During that time, you cannot create another load balancer. Set `cancel_on_destroy = false` to keep the load balancer when Terraform destroys the resource.
+- The provider was tested against the live API on 2026-12-16: import, updates between `TLS` and `HTTPS` with a certificate from Let's Encrypt, the redirect, changes of the servers without a failed request, the cancellation and the revocation of the cancellation.
+
 ## v0.3.4 (2026-11-06)
 
 This release is based on version `v0.1.44` of the official provider. This release adds a resource that restarts an instance.

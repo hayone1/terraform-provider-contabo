@@ -74,6 +74,7 @@ func Provider() *schema.Provider {
 			"contabo_dns_zone":              resourceDnsZone(),
 			"contabo_dns_record":            resourceDnsRecord(),
 			"contabo_ptr_record":            resourcePtrRecord(),
+			"contabo_load_balancer":         resourceLoadBalancer(),
 		},
 		DataSourcesMap: map[string]*schema.Resource{
 			"contabo_instance":                    dataSourceInstance(),
@@ -99,6 +100,7 @@ func Provider() *schema.Provider {
 			"contabo_api_permissions":             dataSourceApiPermissions(),
 			"contabo_users":                       dataSourceUsers(),
 			"contabo_kubernetes_oidc_documents":   dataSourceKubernetesOidcDocuments(),
+			"contabo_load_balancer":               dataSourceLoadBalancer(),
 		},
 		ConfigureContextFunc: providerConfigure,
 	}
