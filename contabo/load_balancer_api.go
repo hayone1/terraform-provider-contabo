@@ -193,12 +193,6 @@ func cancelSubscription(ctx context.Context, client *openapi.APIClient, tenantId
 	return res.Data[0].CancelDate, httpResp, nil
 }
 
-// revokeSubscriptionCancellation takes back the cancellation of a subscription.
-func revokeSubscriptionCancellation(ctx context.Context, client *openapi.APIClient, tenantId, subscriptionId string) (*http.Response, error) {
-	path := fmt.Sprintf("/v1/subscriptions/revoke/%s/%s", url.PathEscape(tenantId), url.PathEscape(subscriptionId))
-	return apiRequest(ctx, client, http.MethodDelete, path, nil, nil, nil)
-}
-
 // cancelDate returns the cancel date of the load balancer, or "" when the
 // load balancer is not cancelled.
 func (lb loadBalancerResponse) cancelDate() string {
@@ -264,7 +258,7 @@ func validLoadBalancerHostname(hostname string) bool {
 			return false
 		}
 		for _, r := range label {
-			if !(r >= 'a' && r <= 'z' || r >= '0' && r <= '9' || r == '-') {
+			if (r < 'a' || r > 'z') && (r < '0' || r > '9') && r != '-' {
 				return false
 			}
 		}

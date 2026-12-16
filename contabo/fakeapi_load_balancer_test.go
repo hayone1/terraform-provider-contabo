@@ -45,12 +45,6 @@ func (f *fakeAPI) addLoadBalancer(lb map[string]interface{}) string {
 	return id
 }
 
-func (f *fakeAPI) loadBalancer(id string) map[string]interface{} {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	return copyMap(f.loadBalancers[id])
-}
-
 func fakeLBPublic(lb map[string]interface{}) map[string]interface{} {
 	out := map[string]interface{}{}
 	for k, v := range lb {
